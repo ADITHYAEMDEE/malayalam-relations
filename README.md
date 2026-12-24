@@ -14,9 +14,6 @@ Push this folder to a repository, then Settings > Pages > Deploy from a branch >
 Add an object to data/relations.json: id, english, paths, terms (and optional speaker "M"/"F", note).
 To add a region: tag terms with it and add an <option> in index.html.
 
-## Audio
-No recordings are included yet; see assets/audio/README.txt.
-
 ## Accuracy
 Kinship words vary by family. This is a starter list, not a verified reference.
 Terms with "check": true are the least certain, but have relatives review all of them.

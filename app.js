@@ -17,7 +17,7 @@ const PRESETS = {
 };
 
 let tokens = [];
-let relations, audio, index;
+let relations, index;
 let shownSteps = 0; // how many steps were on screen last time (for animation)
 
 // Small helper to build elements safely (no innerHTML with user text).
@@ -27,26 +27,6 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-function speak(term, status) {
-  const tts = () => {
-    const synth = window.speechSynthesis;
-    const voice = synth?.getVoices().find((v) => v.lang.toLowerCase().startsWith("ml"));
-    if (!voice) {
-      status.textContent = "No Malayalam voice or recording on this device yet.";
-      return;
-    }
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(term.ml);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    synth.speak(utterance);
-  };
-  status.textContent = "";
-  // A recording sounds the same everywhere, so use it first when we have one.
-  if (audio[term.id]) new Audio(audio[term.id]).play().catch(tts);
-  else tts();
-}
-
 const tags = (term) => [...term.regions, ...term.communities]
   .filter((t) => t !== "all" && t !== "general").join(", ") || "general";
 
@@ -54,14 +34,11 @@ function termCard(relation) {
   const { primary, others } = pickTerm(relation.terms, $("region").value, $("community").value);
   const main = el("div");
   const show = (term) => {
-    const status = el("p", { className: "check" });
-    const button = el("button", { textContent: "🔊 Play", onclick: () => speak(term, status) });
     main.replaceChildren(
       el("div", { className: "ml", lang: "ml", textContent: term.ml }),
       el("div", { className: "latin", textContent: term.manglish }),
       el("div", { className: "meta", textContent: `${relation.english} · ${tags(term)}` }),
       term.check ? el("p", { className: "check", textContent: "⚠ Less certain: check with your family." }) : "",
-      button, status,
     );
   };
   show(primary);
@@ -119,12 +96,9 @@ function renderReverse() {
   if (!query) return $("reverse-result").replaceChildren();
   if (!found.length) return $("reverse-result").replaceChildren(message("No match. Try another spelling."));
   $("reverse-result").replaceChildren(...found.slice(0, 8).map((entry) => {
-    const status = el("p", { className: "check" });
     return el("article", { className: "card" },
       el("div", { className: "ml", lang: "ml", textContent: entry.term.ml }),
       el("div", { className: "latin", textContent: entry.term.manglish }),
-      el("button", { textContent: "🔊 Play", onclick: () => speak(entry.term, status) }),
-      status,
       el("ul", {}, ...entry.uses.map(({ relation, term }) => el("li", {},
         relation.english,
         el("div", { className: "meta", textContent:
@@ -143,10 +117,9 @@ function setTab(name) {
 }
 
 async function start() {
-  const [data, aliases, manifest] = await Promise.all(
-    ["relations", "aliases", "audio-manifest"].map(load));
+  const [data, aliases] = await Promise.all(
+    ["relations", "aliases"].map(load));
   relations = data.relations;
-  audio = manifest;
   index = buildIndex(relations, aliases);
 
   $("buttons").append(...Object.keys(STEPS).filter((k) => k !== "brother" && k !== "sister")
@@ -178,7 +151,6 @@ async function start() {
   $("query").oninput = renderReverse;
   $("tab-find").onclick = () => setTab("find");
   $("tab-reverse").onclick = () => setTab("reverse");
-  window.speechSynthesis?.getVoices(); // ask the browser to load voices early
   render();
 }
 

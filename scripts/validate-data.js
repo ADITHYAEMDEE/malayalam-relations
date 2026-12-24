@@ -1,5 +1,5 @@
 // Run before deploying:  node scripts/validate-data.js
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { STEPS, normalizePath } from "../engine/normalizePath.js";
 import { matchRelation } from "../engine/matchRelation.js";
 
@@ -31,11 +31,6 @@ for (const r of relations) {
       if (!found.matches?.includes(r)) errors.push(`${r.id}: "${path}" never matches (speaker ${speaker})`);
     }
   }
-}
-
-for (const [id, file] of Object.entries(read("audio-manifest"))) {
-  if (!terms.has(id)) errors.push(`Audio for unknown term: ${id}`);
-  if (!existsSync(new URL(`../${file}`, import.meta.url))) errors.push(`Missing audio file: ${file}`);
 }
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
