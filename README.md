@@ -6,7 +6,6 @@ Trace a family relationship and find the Malayalam word for it.
 
 Malayalam has separate words for relatives that English groups together. "Uncle" can be *valyachan*, *kochachan* or *ammaavan*, depending on which side of the family he is on and how old he is. This app works it out from the chain of relationships.
 
-: save images in a "screenshots" folder, then remove these comment markers.
 ## Screenshots
 ![Finding a term](screenshots/find.png)
 ![Reverse lookup](screenshots/reverse.png)
