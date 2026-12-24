@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "scripts": { "validate": "node scripts/validate-data.js", "start": "python3 -m http.server 8000" } }

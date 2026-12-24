@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malayalam Relations</title>
+  <meta name="theme-color" content="#0c2f2a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1><span lang="ml">ബന്ധങ്ങൾ</span> Malayalam Relations</h1>
+    <p>Trace the family line. Find the word.</p>
+  </header>
+
+  <div class="settings">
+    <label>I am
+      <select id="speaker"><option value="M">Male</option><option value="F">Female</option></select>
+    </label>
+    <label>Region
+      <select id="region">
+        <option value="all">All / General</option>
+        <option value="travancore">Travancore</option>
+        <option value="kochi">Kochi / Central</option>
+        <option value="malabar">Malabar</option>
+        <option value="thrissur">Thrissur / Palakkad</option>
+      </select>
+    </label>
+    <label>Community
+      <select id="community">
+        <option value="general">General</option>
+        <option value="hindu">Hindu</option>
+        <option value="christian">Christian</option>
+        <option value="muslim">Muslim</option>
+      </select>
+    </label>
+  </div>
+  <p class="hint">Region and community show common variations. Every family differs.</p>
+
+  <nav data-tab="find">
+    <button id="tab-find" class="active">Find a term</button>
+    <button id="tab-reverse">Reverse lookup</button>
+  </nav>
+
+  <section id="find">
+    <div class="builder">
+    <div id="chain" class="chain"></div>
+    <div id="buttons" class="grid"></div>
+    <div class="row">
+      <button id="undo">Undo</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div id="presets" class="row"></div>
+    <form id="text-form" class="row">
+      <input id="text" placeholder="or type: mom's brother">
+      <button>Go</button>
+    </form>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section id="reverse" hidden>
+    <input id="query" list="terms" placeholder="ammayi, kochachan, നാത്തൂൻ …">
+    <datalist id="terms"></datalist>
+    <div id="reverse-result" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
